@@ -40,11 +40,13 @@
             width: 100%;
             max-width: 600px;
             backdrop-filter: blur(10px);
+            animation: fadeIn 1s ease-out;
         }
 
         .header {
             text-align: center;
             margin-bottom: 30px;
+            animation: float 3s ease-in-out infinite;
         }
 
         .header h1 {
@@ -61,7 +63,16 @@
         .day-input {
             display: flex;
             flex-direction: column;
+            animation: slideIn 0.6s ease-out backwards;
         }
+
+        .day-input:nth-child(1) { animation-delay: 0.1s; }
+        .day-input:nth-child(2) { animation-delay: 0.2s; }
+        .day-input:nth-child(3) { animation-delay: 0.3s; }
+        .day-input:nth-child(4) { animation-delay: 0.4s; }
+        .day-input:nth-child(5) { animation-delay: 0.5s; }
+        .day-input:nth-child(6) { animation-delay: 0.6s; }
+        .day-input:nth-child(7) { animation-delay: 0.7s; }
 
         .day-input label {
             margin-bottom: 5px;
@@ -97,6 +108,7 @@
 
         .track-button:hover {
             background: var(--moss-green);
+            animation: pulse 1s ease-in-out infinite;
         }
 
         #sleepResult {
@@ -106,6 +118,10 @@
             border-radius: 10px;
             text-align: center;
             color: var(--soft-green);
+        }
+
+        #sleepResult.show {
+            animation: slideUp 0.5s ease-out;
         }
 
         /* Tree illustration decorations */
@@ -121,11 +137,83 @@
         .tree-left {
             left: 20px;
             transform: rotate(-15deg);
+            animation: sway 4s ease-in-out infinite;
         }
 
         .tree-right {
             right: 20px;
             transform: rotate(15deg);
+            animation: swayRight 4s ease-in-out infinite;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes sway {
+            0%, 100% {
+                transform: rotate(-15deg);
+            }
+            50% {
+                transform: rotate(-18deg);
+            }
+        }
+
+        @keyframes swayRight {
+            0%, 100% {
+                transform: rotate(15deg);
+            }
+            50% {
+                transform: rotate(18deg);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
     </style>
 </head>
@@ -208,7 +296,16 @@
             const resultDiv = document.getElementById('sleepResult');
             const actualSleepHours = getActualSleepHours();
             const idealSleepHours = getIdealSleepHours();
-            
+
+            // Remove animation class to reset it
+            resultDiv.classList.remove('show');
+
+            // Force reflow to restart animation
+            void resultDiv.offsetWidth;
+
+            // Add animation class
+            resultDiv.classList.add('show');
+
             if(actualSleepHours === idealSleepHours) {
                 resultDiv.innerHTML = `🌟 Perfect Harmony! <br>You've cultivated ideal rest this week.`;
                 resultDiv.style.backgroundColor = '#b8e186';
